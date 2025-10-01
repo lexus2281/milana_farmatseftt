@@ -1,0 +1,208 @@
+getElementById('buyBtn5'),
+        document.getElementById('buyBtn6'),
+        document.getElementById('buyBtn7'),
+        document.getElementById('buyBtn8'),
+        document.getElementById('buyBtn9'),
+        document.getElementById('buyBtn10'),
+        document.getElementById('buyBtn11'),
+        document.getElementById('buyBtn12'),
+        document.getElementById('buyBtn13'),
+        document.getElementById('buyBtn14')
+    ];
+
+    checkoutButtons.forEach(function (button, index) {
+        button.addEventListener('click', function () {
+            fetch('/create-checkout-session', {
+                method: 'POST',
+            })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (sessionId) {
+                return stripe.redirectToCheckout({ sessionId: sessionId });
+            })
+            .then(function (result) {
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            })
+            .catch(function (error) {
+                console.error('Error:', error);
+            });
+        });
+    });
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Милана Фармацевт — профессиональная помощь в выборе лекарств и консультации по здоровью.">
+    <title>Милана Фармацевт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f0f9;
+            color: #333;
+        }
+        header {
+            background-color: #1e3a58;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid #0a2c43;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #0a2c43;
+        }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+        }
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .content {
+            padding: 20px;
+        }
+        footer {
+            background-color: #0a2c43;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+        }
+        .products .product {
+            background-color: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .product p {
+            margin: 5px 0;
+            color: #777;
+        }
+        .product .price {
+            font-size: 16px;
+            color: #1e3a58;
+        }
+        .product .buy-button {
+            background-color: #1e3a58;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product .buy-button:hover {
+            background-color: #0a2c43;
+        }
+        .buy-method {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Милана Фармацевт</h1>
+    <p>Профессиональная консультация и помощь в подборе лекарств</p>
+</header>
+
+<nav>
+    <a href="#home">Главная</a>
+    <a href="#services">Услуги</a>
+    <a href="#products">Товары</a>
+    <a href="#contact">Контакты</a>
+</nav>
+
+<div class="content products" id="products">
+    <h2>Товары фармацевта</h2>
+    <ul>
+        <li class="product" id="product1">
+            <div>
+                <h3>Витамины для иммунной системы</h3>
+                <p>Качество: Высокая концентрация витаминов C и D. Подходит для профилактики простудных заболеваний.</p>
+                <p class="price">500 ₽</p>
+            </div>
+            <button class="buy-button" id="buyBtn1">Купить</button>
+        </li>
+        <li class="product" id="product2">
+            <div>
+                <h3>Обезболивающее средство</h3>
+                <p>Качество: Обезболивает при головных и суставных болях, имеет минимум побочных эффектов.</p>
+                <p class="price">320 ₽</p>
+            </div>
+            <button class="buy-button" id="buyBtn2">Купить</button>
+        </li>
+        <li class="product" id="product3">
+            <div>
+                <h3>Виагра</h3>
+                <p>Качество: Помогает при нарушениях эректильной функции, используется под контролем врача.</p>
+                <p class="price">1200 ₽</p>
+            </div>
+            <button class="buy-button" id="buyBtn3">Купить</button>
+        </li>
+        <li class="product" id="product4">
+            <div>
+                <h3>Презервативы</h3>
+                <p>Качество: Высококачественные презервативы для надежной защиты.</p>
+                <p class="price">300 ₽</p>
+            </div><button class="buy-button" id="buyBtn4">Купить</button>
+        </li>
+    </ul>
+    
+    <div class="buy-method">
+        <h3>Способы оплаты</h3>
+        <p>Вы можете оплатить товары наличными при получении (наложенный платеж) или через банковскую карту на нашем сайте.</p>
+        <p>После оформления заказа с вами свяжется наш менеджер для уточнения способа доставки и оплаты.</p>
+    </div>
+</div>
+
+<div class="content" id="contact">
+    <h2>Контактная информация</h2>
+    <p>Телефон: +7 (123) 456-78-90</p>
+    <p>Email: milana@pharm.ru</p>
+    <p>Адрес: Россия, г. Москва, ул. Примерная, д. 1</p>
+</div>
+
+
+<script>
+    // Логика для обработки кнопок покупки
+    var checkoutButtons = [
+        document.getElementById('buyBtn1'),
+        document.getElementById('buyBtn2'),
+        document.getElementById('buyBtn3'),
+        document.getElementById('buyBtn4')
+    ];
+
+    checkoutButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            alert("Вы выбрали оплату наличными при получении. Наш менеджер свяжется с вами для подтверждения заказа.");
+        });
+    });
+</script>
+
+</body>
+</html>
